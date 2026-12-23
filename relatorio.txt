@@ -1,0 +1,65 @@
+Aula 08 - Subtrator de Palavras/Números de 4 bits
+
+Aluno: Pedro Henrique Costa Teixeira
+
+Objetivo do projeto: Implementar e testar um circuito capaz de realizar a subtração entre duas palavras de 4 bits, exibindo tanto os valores de entrada quanto o resultado em displays de 7 segmentos. O circuito foi desenvolvido utilizando blocos lógicos criados nas aulas anteriores, especialmente o “Subtrator Completo” da Aula 07 e o circuito de “Display de 7 Segmentos” da Aula 04.
+
+Lógica utilizada: O projeto foi construído utilizando a arquitetura em cascata (Ripple-Borrow), semelhante à utilizada no somador de 4 bits da Aula 06. Nesse modelo, cada bloco subtrator completo realiza a operação entre dois bits correspondentes das entradas A e B, além de considerar um bit de empréstimo de entrada (Bin). O primeiro subtrator recebe Bin = 0, pois não há empréstimo anterior. Em seguida, o Borrow Out (Bout) gerado por cada estágio é conectado ao Borrow In (Bin) do próximo estágio, formando a cascata de empréstimos entre os quatro blocos.
+
+Cada subtrator produz:
+
+um bit de diferença D;
+um bit de empréstimo Bout.
+
+Os quatro bits de diferença gerados (D0, D1, D2 e D3) formam o resultado final da subtração e são conectados ao bloco de display hexadecimal da Aula 04 para exibição em um display de 7 segmentos. Os valores das entradas A e B também são conectados a blocos de display independentes, permitindo visualizar simultaneamente:
+
+o número A;
+o número B;
+o resultado A − B.
+
+Quando ocorre uma subtração negativa, o circuito passa a operar em complemento de dois, fazendo com que o resultado apareça em hexadecimal equivalente. Nessas situações, o último Borrow Out aciona o LEDR0, indicando ocorrência de overflow/empréstimo final da operação.
+
+Placa utilizada: Placa Pequena (DE0-CV)
+Cyclone V: 5CEBA4F23C7
+
+Inputs:
+- Número A:
+- A0 - PIN_U13 / SW0
+- A1 - PIN_V13 / SW1
+- A2 - PIN_T13 / SW2
+- A3 - PIN_T12 / SW3
+
+- Número B:
+	- B0 - PIN_AA15 / SW4
+	- B1 - PIN_AB15 / SW5
+	- B2 - PIN_AA14 / SW6
+	- B3 - PIN_AA13 / SW7
+
+Outputs:
+- Resultado negativo / Overflow:
+- LEDR0 - PIN_AA2
+
+- Display do Número A:
+	- HEX40 - PIN_U20
+	- HEX41 - PIN_Y20
+	- HEX42 - PIN_V20
+	- HEX43 - PIN_U16
+	- HEX44 - PIN_U15
+	- HEX45 - PIN_Y15
+	- HEX46 - PIN_P9
+
+- Display do Número B:
+	- HEX20 - PIN_Y19
+	- HEX21 - PIN_AB17
+	- HEX22 - PIN_AA10
+	- HEX23 - PIN_Y14
+	- HEX24 - PIN_V14
+	- HEX25 - PIN_AB22
+	- HEX26 - PIN_AB21
+
+- Display do Resultado (A − B):
+	- HEX00 - PIN_U21
+	- HEX01 - PIN_V21
+	- HEX02 - PIN_W22
+	- HEX03 - PIN_W21
+	- HEX04 - PIN_Y22
